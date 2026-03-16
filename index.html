@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sawade–Windeck</title>
+    <meta name="description" content="Familie Sawade aus Windeck-Schladern an der Sieg.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #2c2a28;
+            --cream: #f5f0ea;
+            --sage: #7a8c6e;
+            --sage-light: #c5d1b8;
+            --river: #5b7e8a;
+            --river-light: #aecbd4;
+            --warm: #c4a882;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            color: var(--ink);
+            background: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle topographic/nature pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 80%, rgba(122,140,110,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 40% at 80% 20%, rgba(91,126,138,0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 90% 60% at 50% 50%, rgba(196,168,130,0.04) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+            width: 100%;
+            text-align: center;
+            animation: fadeUp 1.2s ease-out both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Decorative river line */
+        .river-line {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--river-light), var(--sage-light), transparent);
+            margin: 0 auto 2.5rem;
+            border-radius: 1px;
+            animation: fadeUp 1.2s ease-out 0.2s both;
+        }
+
+        .title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            font-size: clamp(2.2rem, 6vw, 3.4rem);
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: var(--ink);
+            margin-bottom: 0.3rem;
+        }
+
+        .title span {
+            font-weight: 400;
+            color: var(--sage);
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: var(--river);
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.01em;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 0 auto 2rem;
+            max-width: 280px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--warm);
+            opacity: 0.4;
+        }
+
+        .divider svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: var(--sage);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .message {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--ink);
+            opacity: 0.7;
+            margin-bottom: 2.5rem;
+            letter-spacing: 0.01em;
+        }
+
+        .location {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--river);
+            opacity: 0.6;
+        }
+
+        .location svg {
+            width: 13px;
+            height: 13px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Bottom accent */
+        .accent-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(
+                90deg,
+                var(--sage-light) 0%,
+                var(--sage) 25%,
+                var(--river) 50%,
+                var(--warm) 75%,
+                var(--sage-light) 100%
+            );
+            opacity: 0.5;
+            z-index: 2;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1.5rem;
+            }
+            .card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="river-line"></div>
+
+        <h1 class="title">Sawade<span>–Windeck</span></h1>
+        <p class="subtitle">an der Sieg</p>
+
+        <div class="divider">
+            <!-- small leaf/nature icon -->
+            <svg viewBox="0 0 24 24">
+                <path d="M12 22c-4-4-8-7.5-8-12a8 8 0 0 1 16 0c0 4.5-4 8-8 12z"/>
+                <path d="M12 22V10"/>
+                <path d="M8 14c2-1 4-1 4-4"/>
+                <path d="M16 14c-2-1-4-1-4-4"/>
+            </svg>
+        </div>
+
+        <p class="message">
+            Hier entsteht etwas Neues.<br>
+            Wir sind bald für euch da.
+        </p>
+
+        <div class="location">
+            <!-- pin icon -->
+            <svg viewBox="0 0 24 24">
+                <path d="M21 10c0 6-9 13-9 13s-9-7-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Schladern · 51570 Windeck
+        </div>
+    </div>
+
+    <div class="accent-bar"></div>
+</body>
+</html>
